@@ -29,10 +29,13 @@ const suggestions = [
 export function ChatWindow({
   threadId,
   initialMessages,
+  onPersisted,
 }: {
   threadId: string;
   initialMessages: UIMessage[];
+  onPersisted?: () => void;
 }) {
+
   const transport = useMemo(() => new DefaultChatTransport({ api: "/api/chat" }), []);
   const [input, setInput] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
