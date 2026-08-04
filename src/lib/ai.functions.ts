@@ -5,7 +5,7 @@ import { createLovableAiGatewayProvider } from "./ai-gateway.server";
 import { TOOL_SYSTEM_PROMPTS, type ToolKey } from "./ai-prompts.server";
 
 const RunToolInput = z.object({
-  tool: z.enum(["email", "meeting", "planner", "research"]),
+  tool: z.enum(["listing", "email", "meeting", "planner", "research"]),
   prompt: z.string().trim().min(1).max(12000),
 });
 

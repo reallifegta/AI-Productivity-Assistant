@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowUpRight,
-  Mail,
-  NotebookPen,
+  Boxes,
   CalendarClock,
-  LineChart,
+  Mail,
   MessagesSquare,
+  NotebookPen,
+  Store,
+  Wand2,
 } from "lucide-react";
 import { DashboardLayout } from "@/components/dashboard-layout";
 import { Badge } from "@/components/ui/badge";
@@ -18,68 +20,62 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { orders, products, stats } from "@/lib/mock-data";
+import { useListings } from "@/lib/catalog-store";
+import {
+  bestTierPrice,
+  formatMoney,
+  formatNumber,
+  orders,
+  stats,
+  vendors,
+} from "@/lib/mock-data";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "BeautyTrade Connect — AI B2B Beauty Wholesale Dashboard" },
+      { title: "Seller Dashboard | BeautyTrade Connect Manufacturer Portal" },
       {
         name: "description",
         content:
-          "AI-powered B2B wholesale marketplace and productivity dashboard connecting independent beauty formulators with commercial salons.",
+          "Manufacturer self-service portal for hair care brands: list products, manage wholesale tiers, track Buy Box performance and sell to salons in bulk.",
       },
-      { property: "og:title", content: "BeautyTrade Connect — AI B2B Wholesale Hub" },
+      { property: "og:title", content: "BeautyTrade Connect — Manufacturer Portal" },
       {
         property: "og:description",
         content:
-          "Generate outreach emails, summarize supplier meetings, plan restocks and research the beauty market in one dashboard.",
+          "List hair care products, set tiered wholesale pricing and reach salons, barbershops and stockists.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Dashboard,
 });
 
 const shortcuts = [
-  { title: "Email Generator", url: "/email", icon: Mail, copy: "Draft wholesale pitches" },
-  {
-    title: "Meeting Summarizer",
-    url: "/meetings",
-    icon: NotebookPen,
-    copy: "Turn notes into actions",
-  },
-  {
-    title: "Task Planner",
-    url: "/planner",
-    icon: CalendarClock,
-    copy: "Prioritise restocks & visits",
-  },
-  {
-    title: "Research Assistant",
-    url: "/research",
-    icon: LineChart,
-    copy: "Trends, pricing, compliance",
-  },
-  {
-    title: "BeautyTrade AI",
-    url: "/assistant",
-    icon: MessagesSquare,
-    copy: "Ask anything, anytime",
-  },
+  { title: "Catalog manager", url: "/listings", icon: Boxes, copy: "Stock, price, status" },
+  { title: "Buyer storefront", url: "/marketplace", icon: Store, copy: "See what buyers see" },
+  { title: "Listing copywriter", url: "/copywriter", icon: Wand2, copy: "Titles, bullets, SEO" },
+  { title: "Outreach emails", url: "/email", icon: Mail, copy: "Pitch new stockists" },
+  { title: "Meeting notes", url: "/meetings", icon: NotebookPen, copy: "Buyer call summaries" },
+  { title: "Reorder planner", url: "/planner", icon: CalendarClock, copy: "Batch run dates" },
+  { title: "BeautyTrade AI", url: "/assistant", icon: MessagesSquare, copy: "Margins & advice" },
 ];
 
-const statusVariant = (status: string) =>
-  status === "Delivered" || status === "In stock"
+const statusTone = (status: string) =>
+  status === "Delivered" || status === "Active"
     ? "bg-primary/15 text-primary"
-    : status === "Low stock" || status === "In transit" || status === "Consignment"
-      ? "bg-warning/20 text-warning-foreground dark:text-warning"
-      : "bg-destructive/15 text-destructive";
+    : status === "Out of stock" || status === "Awaiting payment"
+      ? "bg-destructive/15 text-destructive"
+      : "bg-muted text-muted-foreground";
 
 function Dashboard() {
+  const listings = useListings();
+
   return (
     <DashboardLayout
-      title="Dashboard overview"
-      description="Wholesale performance, live stock and recent salon orders"
+      title="Seller dashboard"
+      description="Listing performance, live stock and recent bulk orders"
     >
       <div className="space-y-6">
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -94,7 +90,7 @@ function Dashboard() {
           ))}
         </section>
 
-        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {shortcuts.map((item) => (
             <Link key={item.url} to={item.url}>
               <Card className="h-full transition-colors hover:border-primary/60">
@@ -112,36 +108,36 @@ function Dashboard() {
         <section className="grid gap-5 xl:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm font-semibold">Product listings</CardTitle>
+              <CardTitle className="text-sm font-semibold">Top listings</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Product</TableHead>
-                    <TableHead>Formulator</TableHead>
-                    <TableHead className="text-right">Wholesale</TableHead>
-                    <TableHead className="text-right">Stock</TableHead>
+                    <TableHead className="text-right">Best tier</TableHead>
+                    <TableHead className="text-right">Views</TableHead>
                     <TableHead>Status</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {products.map((product) => (
-                    <TableRow key={product.id}>
+                  {listings.slice(0, 6).map((listing) => (
+                    <TableRow key={listing.id}>
                       <TableCell>
-                        <p className="font-medium">{product.name}</p>
+                        <p className="font-medium">{listing.name}</p>
                         <p className="text-xs text-muted-foreground">
-                          {product.id} · {product.category}
+                          {listing.sku} · {listing.subcategory}
                         </p>
                       </TableCell>
-                      <TableCell className="text-sm">{product.formulator}</TableCell>
                       <TableCell className="text-right text-sm">
-                        R {product.wholesale}
+                        {formatMoney(bestTierPrice(listing))}
                       </TableCell>
-                      <TableCell className="text-right text-sm">{product.stock}</TableCell>
+                      <TableCell className="text-right text-sm">
+                        {formatNumber(listing.views)}
+                      </TableCell>
                       <TableCell>
-                        <Badge className={statusVariant(product.status)} variant="secondary">
-                          {product.status}
+                        <Badge variant="secondary" className={statusTone(listing.status)}>
+                          {listing.status}
                         </Badge>
                       </TableCell>
                     </TableRow>
@@ -153,13 +149,13 @@ function Dashboard() {
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-sm font-semibold">Recent order activity</CardTitle>
+              <CardTitle className="text-sm font-semibold">Recent bulk orders</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Salon</TableHead>
+                    <TableHead>Buyer</TableHead>
                     <TableHead>Items</TableHead>
                     <TableHead className="text-right">Value</TableHead>
                     <TableHead>Status</TableHead>
@@ -169,7 +165,7 @@ function Dashboard() {
                   {orders.map((order) => (
                     <TableRow key={order.id}>
                       <TableCell>
-                        <p className="font-medium">{order.salon}</p>
+                        <p className="font-medium">{order.buyer}</p>
                         <p className="text-xs text-muted-foreground">
                           {order.id} · {order.date}
                         </p>
@@ -178,10 +174,10 @@ function Dashboard() {
                         {order.items}
                       </TableCell>
                       <TableCell className="text-right text-sm">
-                        R {order.value.toLocaleString()}
+                        {formatMoney(order.value)}
                       </TableCell>
                       <TableCell>
-                        <Badge className={statusVariant(order.status)} variant="secondary">
+                        <Badge variant="secondary" className={statusTone(order.status)}>
                           {order.status}
                         </Badge>
                       </TableCell>
@@ -189,6 +185,26 @@ function Dashboard() {
                   ))}
                 </TableBody>
               </Table>
+            </CardContent>
+          </Card>
+        </section>
+
+        <section>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm font-semibold">Active vendor profiles</CardTitle>
+            </CardHeader>
+            <CardContent className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              {vendors.map((vendor) => (
+                <div key={vendor.id} className="rounded-lg border border-border p-4">
+                  <p className="text-sm font-medium">{vendor.name}</p>
+                  <p className="text-xs text-muted-foreground">{vendor.location}</p>
+                  <p className="mt-2 text-xs">{vendor.speciality}</p>
+                  <p className="mt-2 text-xs text-primary">
+                    {vendor.listings} listings · ★ {vendor.rating} · since {vendor.since}
+                  </p>
+                </div>
+              ))}
             </CardContent>
           </Card>
         </section>

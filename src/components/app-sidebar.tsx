@@ -1,11 +1,15 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  LayoutDashboard,
-  Mail,
-  NotebookPen,
+  Boxes,
   CalendarClock,
+  LayoutDashboard,
   LineChart,
+  Mail,
   MessagesSquare,
+  NotebookPen,
+  PlusCircle,
+  Store,
+  Wand2,
 } from "lucide-react";
 import logo from "@/assets/beautytrade-logo.png";
 import {
@@ -22,12 +26,24 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-const overview = [{ title: "Dashboard", url: "/", icon: LayoutDashboard }];
+type NavItem = { title: string; url: string; icon: typeof Boxes };
 
-const aiTools = [
+const overview: NavItem[] = [{ title: "Dashboard", url: "/", icon: LayoutDashboard }];
+
+const seller: NavItem[] = [
+  { title: "Product Catalog", url: "/listings", icon: Boxes },
+  { title: "Add New Product", url: "/listings/new", icon: PlusCircle },
+];
+
+const marketplace: NavItem[] = [
+  { title: "Buyer Storefront", url: "/marketplace", icon: Store },
+];
+
+const aiTools: NavItem[] = [
+  { title: "Listing Copywriter", url: "/copywriter", icon: Wand2 },
   { title: "Email Generator", url: "/email", icon: Mail },
   { title: "Meeting Summarizer", url: "/meetings", icon: NotebookPen },
-  { title: "Task Planner", url: "/planner", icon: CalendarClock },
+  { title: "Reorder Planner", url: "/planner", icon: CalendarClock },
   { title: "Research Assistant", url: "/research", icon: LineChart },
   { title: "BeautyTrade AI", url: "/assistant", icon: MessagesSquare },
 ];
@@ -38,9 +54,13 @@ export function AppSidebar() {
   const pathname = useRouterState({ select: (router) => router.location.pathname });
 
   const isActive = (url: string) =>
-    url === "/" ? pathname === "/" : pathname.startsWith(url);
+    url === "/"
+      ? pathname === "/"
+      : url === "/listings"
+        ? pathname === "/listings"
+        : pathname.startsWith(url);
 
-  const renderItems = (items: typeof aiTools) =>
+  const renderItems = (items: NavItem[]) =>
     items.map((item) => (
       <SidebarMenuItem key={item.title}>
         <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
@@ -67,7 +87,7 @@ export function AppSidebar() {
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold">BeautyTrade Connect</p>
               <p className="truncate text-xs text-sidebar-foreground/60">
-                B2B wholesale hub
+                Manufacturer portal
               </p>
             </div>
           )}
@@ -79,6 +99,20 @@ export function AppSidebar() {
           <SidebarGroupLabel>Overview</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>{renderItems(overview)}</SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Sell</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>{renderItems(seller)}</SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Marketplace</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>{renderItems(marketplace)}</SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
 
