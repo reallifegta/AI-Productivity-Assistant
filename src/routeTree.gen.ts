@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CopywriterRouteImport } from './routes/copywriter'
 import { Route as EmailRouteImport } from './routes/email'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MeetingsRouteImport } from './routes/meetings'
@@ -24,6 +25,11 @@ import { Route as ListingsNewRouteImport } from './routes/listings.new'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopywriterRoute = CopywriterRouteImport.update({
+  id: '/copywriter',
+  path: '/copywriter',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EmailRoute = EmailRouteImport.update({
@@ -79,6 +85,7 @@ const ListingsNewRoute = ListingsNewRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/copywriter': typeof CopywriterRoute
   '/email': typeof EmailRoute
   '/marketplace': typeof MarketplaceRoute
   '/meetings': typeof MeetingsRoute
@@ -92,6 +99,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/copywriter': typeof CopywriterRoute
   '/email': typeof EmailRoute
   '/marketplace': typeof MarketplaceRoute
   '/meetings': typeof MeetingsRoute
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/copywriter': typeof CopywriterRoute
   '/email': typeof EmailRoute
   '/marketplace': typeof MarketplaceRoute
   '/meetings': typeof MeetingsRoute
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/copywriter'
     | '/email'
     | '/marketplace'
     | '/meetings'
@@ -134,6 +144,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/copywriter'
     | '/email'
     | '/marketplace'
     | '/meetings'
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/copywriter'
     | '/email'
     | '/marketplace'
     | '/meetings'
@@ -161,6 +173,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CopywriterRoute: typeof CopywriterRoute
   EmailRoute: typeof EmailRoute
   MarketplaceRoute: typeof MarketplaceRoute
   MeetingsRoute: typeof MeetingsRoute
@@ -180,6 +193,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copywriter': {
+      id: '/copywriter'
+      path: '/copywriter'
+      fullPath: '/copywriter'
+      preLoaderRoute: typeof CopywriterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/email': {
@@ -257,6 +277,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CopywriterRoute: CopywriterRoute,
   EmailRoute: EmailRoute,
   MarketplaceRoute: MarketplaceRoute,
   MeetingsRoute: MeetingsRoute,
