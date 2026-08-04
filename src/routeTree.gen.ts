@@ -18,6 +18,7 @@ import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AssistantIndexRouteImport } from './routes/assistant.index'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as ListingsIndexRouteImport } from './routes/listings.index'
+import { Route as ListingsNewRouteImport } from './routes/listings.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -64,6 +65,11 @@ const ListingsIndexRoute = ListingsIndexRouteImport.update({
   path: '/listings/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ListingsNewRoute = ListingsNewRouteImport.update({
+  id: '/listings/new',
+  path: '/listings/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/research': typeof ResearchRoute
   '/api/chat': typeof ApiChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/listings/new': typeof ListingsNewRoute
   '/assistant/': typeof AssistantIndexRoute
   '/listings/': typeof ListingsIndexRoute
 }
@@ -84,6 +91,7 @@ export interface FileRoutesByTo {
   '/research': typeof ResearchRoute
   '/api/chat': typeof ApiChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/listings/new': typeof ListingsNewRoute
   '/assistant': typeof AssistantIndexRoute
   '/listings': typeof ListingsIndexRoute
 }
@@ -96,6 +104,7 @@ export interface FileRoutesById {
   '/research': typeof ResearchRoute
   '/api/chat': typeof ApiChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
+  '/listings/new': typeof ListingsNewRoute
   '/assistant/': typeof AssistantIndexRoute
   '/listings/': typeof ListingsIndexRoute
 }
@@ -109,6 +118,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/api/chat'
     | '/assistant/$threadId'
+    | '/listings/new'
     | '/assistant/'
     | '/listings/'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/api/chat'
     | '/assistant/$threadId'
+    | '/listings/new'
     | '/assistant'
     | '/listings'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/research'
     | '/api/chat'
     | '/assistant/$threadId'
+    | '/listings/new'
     | '/assistant/'
     | '/listings/'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,7 @@ export interface RootRouteChildren {
   ResearchRoute: typeof ResearchRoute
   ApiChatRoute: typeof ApiChatRoute
   AssistantThreadIdRoute: typeof AssistantThreadIdRoute
+  ListingsNewRoute: typeof ListingsNewRoute
   AssistantIndexRoute: typeof AssistantIndexRoute
   ListingsIndexRoute: typeof ListingsIndexRoute
 }
@@ -212,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListingsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/listings/new': {
+      id: '/listings/new'
+      path: '/listings/new'
+      fullPath: '/listings/new'
+      preLoaderRoute: typeof ListingsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -223,6 +243,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchRoute: ResearchRoute,
   ApiChatRoute: ApiChatRoute,
   AssistantThreadIdRoute: AssistantThreadIdRoute,
+  ListingsNewRoute: ListingsNewRoute,
   AssistantIndexRoute: AssistantIndexRoute,
   ListingsIndexRoute: ListingsIndexRoute,
 }
