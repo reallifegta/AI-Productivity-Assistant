@@ -9,10 +9,15 @@ export function DisclaimerBanner() {
     <div className="flex items-start gap-2 border-t border-border bg-muted/60 px-4 py-3 text-xs text-muted-foreground md:px-6">
       <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
       <p>
-        <span className="font-medium text-foreground">Responsible AI Disclaimer:</span>{" "}
-        AI-generated insights and templates are designed for productivity support. Users
-        should verify business agreements, contracts, and supplier terms before execution.
+        <span className="font-medium text-foreground">
+          Responsible AI &amp; Marketplace Disclaimer:
+        </span>{" "}
+        AI-generated listings, copy and insights are productivity aids. Manufacturers are
+        responsible for the accuracy of product claims, ingredients, batch and compliance
+        data. Buyers should verify certificates, wholesale agreements and supplier terms
+        before ordering.
       </p>
+
     </div>
   );
 }
