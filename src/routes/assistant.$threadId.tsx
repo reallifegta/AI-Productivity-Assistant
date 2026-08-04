@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate, useParams } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+
 import { MessageSquarePlus, Trash2 } from "lucide-react";
 import { ChatWindow } from "@/components/chat-window";
 import { DashboardLayout } from "@/components/dashboard-layout";
@@ -46,6 +47,9 @@ function AssistantThread() {
     setActive(thread);
     setThreads(loadThreads());
   }, [threadId]);
+
+  const refreshThreads = useCallback(() => setThreads(loadThreads()), []);
+
 
   const startNew = () => {
     const id = newThreadId();
