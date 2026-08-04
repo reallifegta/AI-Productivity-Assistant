@@ -57,8 +57,12 @@ export function ChatWindow({
   const busy = status === "submitted" || status === "streaming";
 
   useEffect(() => {
-    if (messages.length > 0) persistMessages(threadId, messages);
-  }, [messages, threadId]);
+    if (messages.length > 0) {
+      persistMessages(threadId, messages);
+      onPersisted?.();
+    }
+  }, [messages, threadId, onPersisted]);
+
 
   useEffect(() => {
     if (!busy) textareaRef.current?.focus();

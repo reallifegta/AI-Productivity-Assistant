@@ -122,8 +122,10 @@ function AssistantThread() {
               key={active.id}
               threadId={active.id}
               initialMessages={active.messages}
+              onPersisted={refreshThreads}
             />
           )}
+
         </section>
       </div>
     </DashboardLayout>
