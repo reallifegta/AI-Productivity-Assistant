@@ -49,7 +49,7 @@ export const Route = createFileRoute("/marketplace")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Storefront;
+  component: Storefront,
 });
 
 const priceTiers = ["All", "Under $10", "$10 – $25", "$25+"] as const;
