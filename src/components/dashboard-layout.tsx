@@ -50,6 +50,9 @@ export function DashboardLayout({
           <main className="flex-1 px-4 py-6 md:px-8 md:py-8">{children}</main>
 
           <DisclaimerBanner />
+          <div className="border-t border-border bg-muted/40 px-4 py-2 text-center text-[11px] text-muted-foreground md:px-6">
+            Created by Sisipho Mpiti
+          </div>
         </div>
       </div>
     </SidebarProvider>
