@@ -63,14 +63,20 @@ export function AppSidebar() {
   const renderItems = (items: NavItem[]) =>
     items.map((item) => (
       <SidebarMenuItem key={item.title}>
-        <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
-          <Link to={item.url} className="flex items-center gap-2">
+        <SidebarMenuButton
+          asChild
+          isActive={isActive(item.url)}
+          tooltip={item.title}
+          className="h-9 rounded-lg px-2 transition-colors duration-200 hover:bg-sidebar-accent/80 data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[active=true]:shadow-[inset_2px_0_0_0_var(--color-sidebar-primary)]"
+        >
+          <Link to={item.url} className="flex items-center gap-2.5">
             <item.icon className="h-4 w-4 shrink-0" />
-            {!collapsed && <span className="truncate">{item.title}</span>}
+            {!collapsed && <span className="truncate leading-none">{item.title}</span>}
           </Link>
         </SidebarMenuButton>
       </SidebarMenuItem>
     ));
+
 
   return (
     <Sidebar collapsible="icon">

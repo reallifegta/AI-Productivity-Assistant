@@ -77,40 +77,53 @@ function Dashboard() {
       title="Seller dashboard"
       description="Listing performance, live stock and recent bulk orders"
     >
-      <div className="space-y-6">
+      <div className="mx-auto w-full max-w-[1400px] space-y-6">
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {stats.map((stat) => (
-            <Card key={stat.label}>
-              <CardContent className="pt-6">
-                <p className="text-xs font-medium text-muted-foreground">{stat.label}</p>
-                <p className="mt-2 text-2xl font-semibold tracking-tight">{stat.value}</p>
-                <p className="mt-1 text-xs text-primary">{stat.change}</p>
+            <Card key={stat.label} className="card-elevated border-0 shadow-none">
+              <CardContent className="flex h-full flex-col p-5">
+                <p className="text-xs font-medium tracking-wide text-muted-foreground">
+                  {stat.label}
+                </p>
+                <p className="mt-3 text-3xl font-bold leading-none tracking-tight tabular-nums">
+                  {stat.value}
+                </p>
+                <span
+                  className={`metric-badge mt-3 self-start ${
+                    stat.change.startsWith("+")
+                      ? "bg-primary/12 text-primary"
+                      : "bg-muted text-muted-foreground"
+                  }`}
+                >
+                  {stat.change}
+                </span>
               </CardContent>
             </Card>
           ))}
         </section>
 
-        <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {shortcuts.map((item) => (
-            <Link key={item.url} to={item.url}>
-              <Card className="h-full transition-colors hover:border-primary/60">
-                <CardContent className="flex h-full flex-col gap-2 pt-6">
+            <Link key={item.url} to={item.url} className="group block h-full">
+              <Card className="card-elevated h-full border-0 shadow-none transition-colors group-hover:border-primary/60">
+                <CardContent className="flex h-full flex-col gap-2 p-5">
                   <item.icon className="h-5 w-5 text-primary" />
-                  <p className="text-sm font-medium">{item.title}</p>
+                  <p className="text-sm font-semibold">{item.title}</p>
                   <p className="text-xs text-muted-foreground">{item.copy}</p>
-                  <ArrowUpRight className="mt-auto h-4 w-4 self-end text-muted-foreground" />
+                  <ArrowUpRight className="mt-auto h-4 w-4 self-end text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                 </CardContent>
               </Card>
             </Link>
           ))}
         </section>
 
-        <section className="grid gap-5 xl:grid-cols-2">
-          <Card>
-            <CardHeader>
+
+        <section className="grid gap-4 xl:grid-cols-2">
+          <Card className="card-elevated border-0 shadow-none">
+            <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm font-semibold">Top listings</CardTitle>
             </CardHeader>
-            <CardContent className="overflow-x-auto">
+            <CardContent className="overflow-x-auto p-5 pt-0">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -147,11 +160,11 @@ function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
+          <Card className="card-elevated border-0 shadow-none">
+            <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm font-semibold">Recent bulk orders</CardTitle>
             </CardHeader>
-            <CardContent className="overflow-x-auto">
+            <CardContent className="overflow-x-auto p-5 pt-0">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -190,13 +203,13 @@ function Dashboard() {
         </section>
 
         <section>
-          <Card>
-            <CardHeader>
+          <Card className="card-elevated border-0 shadow-none">
+            <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm font-semibold">Active vendor profiles</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <CardContent className="grid gap-4 p-5 pt-0 sm:grid-cols-2 xl:grid-cols-4">
               {vendors.map((vendor) => (
-                <div key={vendor.id} className="rounded-lg border border-border p-4">
+                <div key={vendor.id} className="rounded-xl border border-border/70 bg-muted/25 p-4">
                   <p className="text-sm font-medium">{vendor.name}</p>
                   <p className="text-xs text-muted-foreground">{vendor.location}</p>
                   <p className="mt-2 text-xs">{vendor.speciality}</p>
