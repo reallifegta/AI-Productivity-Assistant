@@ -118,12 +118,12 @@ function Dashboard() {
         </section>
 
 
-        <section className="grid gap-5 xl:grid-cols-2">
-          <Card>
-            <CardHeader>
+        <section className="grid gap-4 xl:grid-cols-2">
+          <Card className="card-elevated border-0 shadow-none">
+            <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm font-semibold">Top listings</CardTitle>
             </CardHeader>
-            <CardContent className="overflow-x-auto">
+            <CardContent className="overflow-x-auto p-5 pt-0">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -160,11 +160,11 @@ function Dashboard() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
+          <Card className="card-elevated border-0 shadow-none">
+            <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm font-semibold">Recent bulk orders</CardTitle>
             </CardHeader>
-            <CardContent className="overflow-x-auto">
+            <CardContent className="overflow-x-auto p-5 pt-0">
               <Table>
                 <TableHeader>
                   <TableRow>
@@ -203,13 +203,13 @@ function Dashboard() {
         </section>
 
         <section>
-          <Card>
-            <CardHeader>
+          <Card className="card-elevated border-0 shadow-none">
+            <CardHeader className="p-5 pb-3">
               <CardTitle className="text-sm font-semibold">Active vendor profiles</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <CardContent className="grid gap-4 p-5 pt-0 sm:grid-cols-2 xl:grid-cols-4">
               {vendors.map((vendor) => (
-                <div key={vendor.id} className="rounded-lg border border-border p-4">
+                <div key={vendor.id} className="rounded-xl border border-border/70 bg-muted/25 p-4">
                   <p className="text-sm font-medium">{vendor.name}</p>
                   <p className="text-xs text-muted-foreground">{vendor.location}</p>
                   <p className="mt-2 text-xs">{vendor.speciality}</p>
