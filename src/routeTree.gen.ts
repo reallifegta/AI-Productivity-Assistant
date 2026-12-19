@@ -10,12 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CopywriterRouteImport } from './routes/copywriter'
 import { Route as EmailRouteImport } from './routes/email'
 import { Route as MarketplaceRouteImport } from './routes/marketplace'
 import { Route as MeetingsRouteImport } from './routes/meetings'
 import { Route as PlannerRouteImport } from './routes/planner'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as ReturnsRouteImport } from './routes/returns'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as AssistantIndexRouteImport } from './routes/assistant.index'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
@@ -25,6 +29,11 @@ import { Route as ListingsNewRouteImport } from './routes/listings.new'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CopywriterRoute = CopywriterRouteImport.update({
@@ -52,9 +61,24 @@ const PlannerRoute = PlannerRouteImport.update({
   path: '/planner',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReturnsRoute = ReturnsRouteImport.update({
+  id: '/returns',
+  path: '/returns',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -85,12 +109,16 @@ const ListingsNewRoute = ListingsNewRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/copywriter': typeof CopywriterRoute
   '/email': typeof EmailRoute
   '/marketplace': typeof MarketplaceRoute
   '/meetings': typeof MeetingsRoute
   '/planner': typeof PlannerRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
+  '/returns': typeof ReturnsRoute
+  '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/listings/new': typeof ListingsNewRoute
@@ -99,12 +127,16 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/copywriter': typeof CopywriterRoute
   '/email': typeof EmailRoute
   '/marketplace': typeof MarketplaceRoute
   '/meetings': typeof MeetingsRoute
   '/planner': typeof PlannerRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
+  '/returns': typeof ReturnsRoute
+  '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/listings/new': typeof ListingsNewRoute
@@ -114,12 +146,16 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/contact': typeof ContactRoute
   '/copywriter': typeof CopywriterRoute
   '/email': typeof EmailRoute
   '/marketplace': typeof MarketplaceRoute
   '/meetings': typeof MeetingsRoute
   '/planner': typeof PlannerRoute
+  '/privacy': typeof PrivacyRoute
   '/research': typeof ResearchRoute
+  '/returns': typeof ReturnsRoute
+  '/terms': typeof TermsRoute
   '/api/chat': typeof ApiChatRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/listings/new': typeof ListingsNewRoute
@@ -130,12 +166,16 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/contact'
     | '/copywriter'
     | '/email'
     | '/marketplace'
     | '/meetings'
     | '/planner'
+    | '/privacy'
     | '/research'
+    | '/returns'
+    | '/terms'
     | '/api/chat'
     | '/assistant/$threadId'
     | '/listings/new'
@@ -144,12 +184,16 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/contact'
     | '/copywriter'
     | '/email'
     | '/marketplace'
     | '/meetings'
     | '/planner'
+    | '/privacy'
     | '/research'
+    | '/returns'
+    | '/terms'
     | '/api/chat'
     | '/assistant/$threadId'
     | '/listings/new'
@@ -158,12 +202,16 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/contact'
     | '/copywriter'
     | '/email'
     | '/marketplace'
     | '/meetings'
     | '/planner'
+    | '/privacy'
     | '/research'
+    | '/returns'
+    | '/terms'
     | '/api/chat'
     | '/assistant/$threadId'
     | '/listings/new'
@@ -173,12 +221,16 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ContactRoute: typeof ContactRoute
   CopywriterRoute: typeof CopywriterRoute
   EmailRoute: typeof EmailRoute
   MarketplaceRoute: typeof MarketplaceRoute
   MeetingsRoute: typeof MeetingsRoute
   PlannerRoute: typeof PlannerRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResearchRoute: typeof ResearchRoute
+  ReturnsRoute: typeof ReturnsRoute
+  TermsRoute: typeof TermsRoute
   ApiChatRoute: typeof ApiChatRoute
   AssistantThreadIdRoute: typeof AssistantThreadIdRoute
   ListingsNewRoute: typeof ListingsNewRoute
@@ -193,6 +245,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/copywriter': {
@@ -230,11 +289,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlannerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/research': {
       id: '/research'
       path: '/research'
       fullPath: '/research'
       preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/returns': {
+      id: '/returns'
+      path: '/returns'
+      fullPath: '/returns'
+      preLoaderRoute: typeof ReturnsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -277,12 +357,16 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ContactRoute: ContactRoute,
   CopywriterRoute: CopywriterRoute,
   EmailRoute: EmailRoute,
   MarketplaceRoute: MarketplaceRoute,
   MeetingsRoute: MeetingsRoute,
   PlannerRoute: PlannerRoute,
+  PrivacyRoute: PrivacyRoute,
   ResearchRoute: ResearchRoute,
+  ReturnsRoute: ReturnsRoute,
+  TermsRoute: TermsRoute,
   ApiChatRoute: ApiChatRoute,
   AssistantThreadIdRoute: AssistantThreadIdRoute,
   ListingsNewRoute: ListingsNewRoute,
@@ -292,3 +376,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
