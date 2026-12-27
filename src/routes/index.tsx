@@ -2,19 +2,31 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowRight,
+  Armchair,
   BadgeCheck,
   Banknote,
   Boxes,
   Brush,
   Check,
   ChevronDown,
+  Crown,
+  Droplets,
+  Eye,
+  Flower2,
+  Hand,
   HeartHandshake,
+  Mail,
+  MapPin,
   PackageCheck,
+  PackageOpen,
+  Palette,
   Scissors,
   ShieldCheck,
   Sparkles,
   Store,
+  Tag,
   Truck,
+  Wrench,
 } from "lucide-react";
 import { MarketingLayout } from "@/components/marketing-layout";
 import { Button } from "@/components/ui/button";
@@ -35,7 +47,19 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const categoryIcons = [Boxes, Scissors, Sparkles, Brush, Store, PackageCheck];
+const categoryIcons = {
+  "Salon furniture and chairs": Armchair,
+  "Salon equipment": Wrench,
+  "Hair products": Droplets,
+  "Wigs and extensions": Crown,
+  "Skincare and spa": Flower2,
+  Makeup: Palette,
+  Nails: Hand,
+  "Lashes and brows": Eye,
+  "Barbershop supplies": Scissors,
+  "Disposables and consumables": PackageOpen,
+  "Packaging and branding": Tag,
+} satisfies Record<(typeof categories)[number], typeof Armchair>;
 const steps = [
   { number: "01", title: "Browse", text: "Find the products and equipment your beauty business needs, across the whole industry." },
   { number: "02", title: "Order securely", text: "Place your order and pay through the marketplace. Keep order details and supplier messages together." },
@@ -45,6 +69,23 @@ const trustItems = [
   { icon: BadgeCheck, title: "Verified suppliers", text: "Supplier details are checked before approved businesses can publish live listings." },
   { icon: ShieldCheck, title: "Protected payments", text: "Checkout is designed to stay in the app, with supplier payouts tied to delivery confirmation." },
   { icon: HeartHandshake, title: "Dispute support", text: "If an order has a problem, buyers and suppliers have a clear process to resolve it." },
+];
+const sellerBenefits = [
+  {
+    icon: MapPin,
+    title: "Reach salon owners across South Africa",
+    text: "Showcase your products to salons, barbershops and stockists across the country.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secure payments",
+    text: "Keep orders and payments together through the marketplace.",
+  },
+  {
+    icon: PackageCheck,
+    title: "No warehouse or middleman",
+    text: "You keep control of your stock and ship orders directly to buyers.",
+  },
 ];
 const faqs = [
   { question: "Who can buy on BeautyTrade?", answer: "Salon owners, barbershops, stockists, and people building a beauty business in South Africa can shop across marketplace categories." },
@@ -64,7 +105,7 @@ function HomePage() {
                 <Sparkles className="h-3.5 w-3.5" /> THE BEAUTY BUSINESS MARKETPLACE
               </div>
               <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
-                BeautyTrade connects beauty business owners with trusted manufacturers, all in one place.
+                Buy direct from beauty manufacturers. Everything your business needs, in one place.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
                 Discover the products, tools and supplies behind your next great service—from independent South African manufacturers and suppliers.
@@ -77,9 +118,13 @@ function HomePage() {
                   <Link to="/listings/new">I&apos;m a Supplier <ArrowDownRight className="ml-1 h-4 w-4" /></Link>
                 </Button>
               </div>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-muted-foreground">
-                <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> Built for South African beauty businesses</span>
-                <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" /> Suppliers ship directly to buyers</span>
+              <div className="mt-7 flex flex-wrap gap-2 text-xs font-medium">
+                <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-3 py-2 text-foreground shadow-sm">
+                  <Check className="h-4 w-4 text-primary" /> Direct from the supplier
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card px-3 py-2 text-foreground shadow-sm">
+                  <Check className="h-4 w-4 text-primary" /> One place to source
+                </span>
               </div>
             </div>
             <div className="relative mx-auto w-full max-w-[540px]">
@@ -94,7 +139,7 @@ function HomePage() {
                 </div>
                 <div className="mt-5 grid grid-cols-2 gap-3">
                   {categories.slice(0, 6).map((category, index) => {
-                    const Icon = categoryIcons[index] ?? Boxes;
+                    const Icon = categoryIcons[category];
                     return (
                       <div key={category} className="flex min-h-[92px] flex-col justify-between rounded-2xl border border-border/70 bg-background/80 p-4 transition-transform duration-200 hover:-translate-y-0.5">
                         <Icon className="h-5 w-5 text-primary" />
@@ -107,10 +152,6 @@ function HomePage() {
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-card text-primary"><Truck className="h-5 w-5" /></span>
                   <p className="text-xs leading-5 text-muted-foreground"><span className="font-semibold text-foreground">Direct from the supplier.</span> No BeautyTrade warehouse—businesses fulfil and ship their own orders.</p>
                 </div>
-              </div>
-              <div className="absolute -right-3 -bottom-5 hidden items-center gap-3 rounded-2xl border border-border/70 bg-card px-4 py-3 shadow-lg sm:flex">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/10 text-primary"><Banknote className="h-4 w-4" /></span>
-                <div><p className="text-xs font-semibold">One place to source</p><p className="text-[11px] text-muted-foreground">From first setup to restock</p></div>
               </div>
             </div>
           </div>
@@ -148,8 +189,8 @@ function HomePage() {
               </Button>
             </div>
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {categories.map((category, index) => {
-                const Icon = categoryIcons[index % categoryIcons.length] ?? Boxes;
+              {categories.map((category) => {
+                const Icon = categoryIcons[category];
                 return (
                   <Link key={category} to="/marketplace" className="group flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-md">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/8 text-primary transition-colors group-hover:bg-primary/15"><Icon className="h-5 w-5" /></span>
@@ -158,6 +199,32 @@ function HomePage() {
                   </Link>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-y border-border/60 bg-secondary/30">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+              <div className="max-w-xl">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">For manufacturers and suppliers</p>
+                <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Why sell on BeautyTrade</h2>
+                <p className="mt-4 text-sm leading-6 text-muted-foreground">Reach professional beauty buyers and manage fulfilment on your terms.</p>
+              </div>
+              <Button asChild className="w-fit rounded-full px-5">
+                <Link to="/listings/new">Become a supplier <ArrowRight className="ml-1 h-4 w-4" /></Link>
+              </Button>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {sellerBenefits.map(({ icon: Icon, title, text }) => (
+                <Card key={title} className="rounded-2xl border-border/70 bg-card shadow-sm">
+                  <CardContent className="p-6">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary/10 text-primary"><Icon className="h-5 w-5" /></span>
+                    <h3 className="mt-5 text-base font-semibold leading-6">{title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>
@@ -177,6 +244,30 @@ function HomePage() {
                   <p className="mt-2 text-xs leading-5 text-muted-foreground">{text}</p>
                 </div>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="border-t border-border/60 bg-secondary/30">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-[0.8fr_1.2fr] lg:px-8 lg:py-20">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">Contact</p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-tight">Let&apos;s connect.</h2>
+              <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">Questions about buying or selling? Reach the BeautyTrade team using the contact details below.</p>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Card className="rounded-2xl border-border/70 bg-card shadow-sm">
+                <CardContent className="flex items-start gap-3 p-5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><Mail className="h-5 w-5" /></span>
+                  <div className="min-w-0"><h3 className="text-sm font-semibold">Email</h3><p className="mt-2 text-sm text-muted-foreground">[Email address to be added]</p></div>
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl border-border/70 bg-card shadow-sm">
+                <CardContent className="flex items-start gap-3 p-5">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"><MessageCircleMore className="h-5 w-5" /></span>
+                  <div className="min-w-0"><h3 className="text-sm font-semibold">WhatsApp</h3><p className="mt-2 text-sm text-muted-foreground">[WhatsApp number to be added]</p></div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </section>
