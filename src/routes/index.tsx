@@ -16,6 +16,7 @@ import {
   Hand,
   HeartHandshake,
   Mail,
+  MessageCircleMore,
   MapPin,
   PackageCheck,
   PackageOpen,
